@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Preserve the validated formal image bytes.
+DefaultBuild/RL78_G16_ISP_Boot_loader_Xmodem_app_update.bin -text
