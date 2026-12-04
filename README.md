@@ -51,11 +51,17 @@ Configuration steps and the seven-bit I2C / SVA conversion are in the
 
 ## Build and files
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
 
@@ -151,3 +157,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - On-chip-debug Security ID is ten bytes at0xC4..0xCD. Linker and CS+ debugger
   both use00000000000000000000;local build checks verify the linked/programmer HEX.
   C3 remains85. The serial-programming security ID is a separate setting.
+
+## Role and startup flow
+
+- Role: App.
+- [G16 / Xmodem Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g16-xmodem).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
